@@ -169,7 +169,7 @@ function Index() {
           <div className="meet">
             <div>
               <h3>Next booster meeting</h3>
-              <p>[DATE] at 6:30 PM, in the Orchestra classroom or on Google Meet. Snack attendance strongly encouraged.</p>
+              <p>Monday, January 11, 2027 at 6:30 PM, in the Orchestra classroom or on Google Meet. Snack attendance strongly encouraged.</p>
             </div>
             <a className="btn alt" href="https://meet.google.com/jwc-vxnf-dmr">Join on Google Meet</a>
           </div>
@@ -208,7 +208,7 @@ function Index() {
           </div>
           <div className="events">
             <div className="ev"><div className="date">DEC<b>16</b></div><div><h3>Winter Concert</h3><p>Dress in your holiday best! Marco's Pizza Spirit Day (code: Sharks) and a merch sale.</p></div></div>
-            <div className="ev"><div className="date">[MON]<b>[DD]</b></div><div><h3>Booster Meeting</h3><p>6:30 PM, Orchestra classroom or Google Meet. Bring ideas, leave with friends.</p></div></div>
+            <div className="ev"><div className="date">JAN<b>11</b></div><div><h3>Booster Meeting</h3><p>6:30 PM, Orchestra classroom or Google Meet. Bring ideas, leave with friends.</p></div></div>
             <div className="ev tbd"><div className="date">[MON]<b>[DD]</b></div><div><h3>[Spring event]</h3><p>Details coming soon. Keep your fins crossed.</p></div></div>
           </div>
         </div>
