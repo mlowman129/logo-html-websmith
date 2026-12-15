@@ -1,0 +1,55 @@
+# Publishes the site to GitHub Pages every time main changes,
+# including every edit saved in Lovable (Lovable commits straight to main).
+#
+# One-time setup: repository Settings -> Pages -> Source: "GitHub Actions".
+# Live at https://<owner>.github.io/<repository>/
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Build
+        env:
+          # Turns on the GitHub Pages settings in github-pages/vite.ts
+          GITHUB_PAGES_BASE: /${{ github.event.repository.name }}/
+        run: |
+          npx vite build
+          # GitHub Pages serves 404.html for unknown addresses; reuse the home page.
+          cp dist/client/index.html dist/client/404.html
+          touch dist/client/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/client
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
