@@ -77,10 +77,6 @@ function Index() {
                 <path d="M228 104C246 62 276 32 314 14C300 46 298 74 304 110Z" fill="#2BE4F5" stroke="#14202B" strokeWidth="5" strokeLinejoin="round"/>
                 {/* tail */}
                 <path d="M234 384C220 414 196 430 172 440C210 450 244 436 260 414C276 436 310 450 348 440C324 430 300 414 286 384Z" fill="#7FB3C2" stroke="#14202B" strokeWidth="5" strokeLinejoin="round"/>
-                {/* left fin, holding the bow; its base tucks behind the body so it can slide with the bow */}
-                <g className="bowarm">
-                  <path d="M214 276C190 282 162 298 144 320c-4 8 2 16 12 12c22-8 42-20 60-32Z" fill="#7FB3C2" stroke="#14202B" strokeWidth="5" strokeLinejoin="round"/>
-                </g>
                 {/* body: slim and torpedo-shaped */}
                 <path d="M260 58C302 58 340 122 340 205C340 290 310 358 290 398Q260 408 230 398C210 358 180 290 180 205C180 122 218 58 260 58Z" fill="#7FB3C2" stroke="#14202B" strokeWidth="5" strokeLinejoin="round"/>
                 <path d="M260 192C298 192 316 240 312 290C308 340 284 378 260 392C236 378 212 340 208 290C204 240 222 192 260 192Z" fill="#fff"/>
@@ -99,28 +95,31 @@ function Index() {
                 <path d="M222 194Q260 236 298 194Q260 214 222 194Z" fill="#14202B" stroke="#14202B" strokeWidth="4" strokeLinejoin="round"/>
                 <path d="M234 201l7 10 7-8 7 9 7-8 7 9 7-8 7 10Z" fill="#fff"/>
                 {/* bow tie */}
-                <path d="M260 262L230 246V278ZM260 262L290 246V278Z" fill="#00788A" stroke="#14202B" strokeWidth="4" strokeLinejoin="round"/>
-                <circle cx="260" cy="262" r="7" fill="#2BE4F5" stroke="#14202B" strokeWidth="4"/>
+                <path d="M258 304L230 290V318ZM258 304L286 290V318Z" fill="#00788A" stroke="#14202B" strokeWidth="4" strokeLinejoin="round"/>
+                <circle cx="258" cy="304" r="7" fill="#2BE4F5" stroke="#14202B" strokeWidth="4"/>
                 {/* violin */}
-                <g transform="translate(20 0) rotate(55 360 270)">
+                <g transform="translate(-40 -26) rotate(85 360 270) translate(360 270) scale(0.88) translate(-360 -270)">
                   <path d="M360 205c22 0 30 14 26 30c-4 12 -12 16 -12 26c0 10 16 16 16 40c0 26 -16 40 -30 40s-30-14-30-40c0-24 16-30 16-40c0-10-8-14-12-26c-4-16 4-30 26-30Z" fill="#E08A43" stroke="#14202B" strokeWidth="4"/>
                   <rect x="355" y="130" width="10" height="80" rx="4" fill="#14202B"/>
                   <circle cx="360" cy="126" r="9" fill="#14202B"/>
                   <path d="M350 270q-6 8 0 16M370 270q6 8 0 16" stroke="#14202B" strokeWidth="3" fill="none"/>
                   <path d="M356 210V325M364 210V325" stroke="#FFF3D6" strokeWidth="1.5"/>
                 </g>
-                {/* bow (slides back and forth across the strings with the fin) */}
+                {/* right fin supports the violin's neck */}
+                <path d="M326 272C360 266 392 252 420 238c7 5 4 14-4 17C388 270 356 286 322 296Z" fill="#7FB3C2" stroke="#14202B" strokeWidth="5" strokeLinejoin="round"/>
+                {/* left fin comes up from under the violin and bows; fin and bow slide together */}
                 <g className="bowarm">
-                  <path d="M132 322L470 262" stroke="#14202B" strokeWidth="6" strokeLinecap="round"/>
-                  <path d="M150 325L468 268" stroke="#FFF3D6" strokeWidth="2"/>
-                  <rect x="124" y="314" width="20" height="14" rx="3" fill="#14202B" transform="rotate(-10 134 321)"/>
-                  <path d="M160 312c-10-2-20 6-18 16c4 6 16 4 22-4Z" fill="#7FB3C2" stroke="#14202B" strokeWidth="4" strokeLinejoin="round"/>
+                  <path d="M188 286C212 318 240 348 264 368c6 8-2 17-11 13C226 364 204 344 186 324Z" fill="#7FB3C2" stroke="#14202B" strokeWidth="5" strokeLinejoin="round"/>
+                  <path d="M250 396L384 164" stroke="#14202B" strokeWidth="6" strokeLinecap="round"/>
+                  <path d="M258 398L390 170" stroke="#FFF3D6" strokeWidth="2"/>
+                  <rect x="244" y="380" width="14" height="20" rx="3" fill="#14202B" transform="rotate(30 251 390)"/>
+                  <path d="M246 362c-6 8-2 20 8 20c8-2 12-12 6-20Z" fill="#7FB3C2" stroke="#14202B" strokeWidth="4" strokeLinejoin="round"/>
                 </g>
               </g>
               {/* floating notes */}
               <g fill="#00788A">
-                <g className="note"><ellipse cx="430" cy="210" rx="11" ry="8"/><rect x="438" y="168" width="4" height="42"/></g>
-                <g className="note" style={{ animationDelay: "-1.3s", fill: "#2BE4F5" }}><ellipse cx="460" cy="250" rx="11" ry="8"/><rect x="468" y="208" width="4" height="42"/><path d="M472 208q14 6 10 22q-2-10-10-12Z"/></g>
+                <g className="note"><ellipse cx="420" cy="150" rx="11" ry="8"/><rect x="428" y="108" width="4" height="42"/></g>
+                <g className="note" style={{ animationDelay: "-1.3s", fill: "#2BE4F5" }}><ellipse cx="462" cy="320" rx="11" ry="8"/><rect x="470" y="278" width="4" height="42"/><path d="M474 278q14 6 10 22q-2-10-10-12Z"/></g>
                 <g className="note" style={{ animationDelay: "-2.6s" }}><ellipse cx="80" cy="230" rx="11" ry="8"/><rect x="88" y="188" width="4" height="42"/></g>
                 <g className="note" style={{ animationDelay: "-3.4s", fill: "#FF8A65" }}><ellipse cx="110" cy="300" rx="10" ry="7"/><rect x="117" y="262" width="4" height="38"/><path d="M121 262q14 6 10 22q-2-10-10-12Z"/></g>
               </g>
