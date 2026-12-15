@@ -269,8 +269,16 @@ function Index() {
       <footer>
         <div className="wrap">
           <a className="brand" href="#top"><img src={logo.url} alt="" width={36} height={36} loading="lazy" />Sharks Orchestra Booster</a>
-          <span>Supporting the Shadow Creek High School Orchestra, Pearland, TX. Powered by parents and a lot of rosin.</span>
-          <span>[Facebook] · [Instagram]</span>
+          <span>
+            Supporting the Shadow Creek High School Orchestra, Pearland, TX. <em>Powered by parents and a lot of rosin.</em>
+            <br />
+            A 501(c)(3) nonprofit · EIN 92-1095742
+          </span>
+          <span>
+            <a href="https://www.facebook.com/profile.php?id=100089661797460" target="_blank" rel="noopener noreferrer">Facebook</a>
+            {" · "}
+            <a href="https://www.instagram.com/schsorchestrabooster/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          </span>
         </div>
       </footer>
     </>
