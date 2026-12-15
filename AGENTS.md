@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The home page is a port of an imported static HTML page: its styles are plain CSS classes at the end of `src/styles.css` (not Tailwind utilities), driven by the palette variables in the `:root` block there. Why: keeps the imported design pixel-faithful and restylable from one place.
+- Fonts load from a `<link>` in `src/routes/__root.tsx` and are named by `--font-sans` / `--font-display` in `src/styles.css`. Why: remote `@import` breaks the build.
