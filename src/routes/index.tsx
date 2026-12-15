@@ -74,27 +74,31 @@ function Index() {
               </g>
               <g className="shark">
                 {/* dorsal fin */}
-                <path d="M232 86C252 50 282 24 318 8C304 40 302 66 310 96Z" fill="#2BE4F5" stroke="#14202B" strokeWidth="5" strokeLinejoin="round"/>
-                {/* body */}
-                <path d="M260 72C345 72 386 155 386 255C386 345 332 412 260 420C188 412 134 345 134 255C134 155 175 72 260 72Z" fill="#7FB3C2" stroke="#14202B" strokeWidth="5"/>
-                <path d="M260 205C318 205 346 268 342 330C334 384 292 410 260 412C228 410 186 384 178 330C174 268 202 205 260 205Z" fill="#fff"/>
+                <path d="M228 104C246 62 276 32 314 14C300 46 298 74 304 110Z" fill="#2BE4F5" stroke="#14202B" strokeWidth="5" strokeLinejoin="round"/>
+                {/* tail */}
+                <path d="M234 384C220 414 196 430 172 440C210 450 244 436 260 414C276 436 310 450 348 440C324 430 300 414 286 384Z" fill="#7FB3C2" stroke="#14202B" strokeWidth="5" strokeLinejoin="round"/>
+                {/* left fin */}
+                <path d="M190 292c-22 8-40 24-50 46c28 4 46-8 54-24Z" fill="#7FB3C2" stroke="#14202B" strokeWidth="5" strokeLinejoin="round"/>
+                {/* body: slim and torpedo-shaped */}
+                <path d="M260 58C302 58 340 122 340 205C340 290 310 358 290 398Q260 408 230 398C210 358 180 290 180 205C180 122 218 58 260 58Z" fill="#7FB3C2" stroke="#14202B" strokeWidth="5" strokeLinejoin="round"/>
+                <path d="M260 192C298 192 316 240 312 290C308 340 284 378 260 392C236 378 212 340 208 290C204 240 222 192 260 192Z" fill="#fff"/>
                 {/* gills */}
                 <g fill="none" stroke="#14202B" strokeWidth="4" strokeLinecap="round">
-                  <path d="M160 215q8 14 0 28M150 225q7 12 0 24"/>
-                  <path d="M360 215q-8 14 0 28M370 225q-7 12 0 24"/>
+                  <path d="M200 218q7 12 0 24M192 226q6 10 0 20"/>
+                  <path d="M320 218q-7 12 0 24M328 226q-6 10 0 20"/>
                 </g>
                 {/* eyes */}
-                <g className="eye"><circle cx="218" cy="158" r="20" fill="#fff" stroke="#14202B" strokeWidth="4"/><circle cx="223" cy="162" r="10" fill="#14202B"/><circle cx="227" cy="157" r="3.5" fill="#fff"/></g>
-                <g className="eye"><circle cx="302" cy="158" r="20" fill="#fff" stroke="#14202B" strokeWidth="4"/><circle cx="307" cy="162" r="10" fill="#14202B"/><circle cx="311" cy="157" r="3.5" fill="#fff"/></g>
+                <g className="eye"><circle cx="228" cy="148" r="17" fill="#fff" stroke="#14202B" strokeWidth="4"/><circle cx="232" cy="152" r="8.5" fill="#14202B"/><circle cx="235" cy="148" r="3" fill="#fff"/></g>
+                <g className="eye"><circle cx="292" cy="148" r="17" fill="#fff" stroke="#14202B" strokeWidth="4"/><circle cx="296" cy="152" r="8.5" fill="#14202B"/><circle cx="299" cy="148" r="3" fill="#fff"/></g>
                 {/* cheeks */}
-                <ellipse cx="186" cy="200" rx="14" ry="8" fill="#FF8A65" opacity=".45"/>
-                <ellipse cx="334" cy="200" rx="14" ry="8" fill="#FF8A65" opacity=".45"/>
+                <ellipse cx="208" cy="184" rx="11" ry="7" fill="#FF8A65" opacity=".45"/>
+                <ellipse cx="312" cy="184" rx="11" ry="7" fill="#FF8A65" opacity=".45"/>
                 {/* smile with friendly teeth */}
-                <path d="M206 214Q260 268 314 214Q260 236 206 214Z" fill="#14202B" stroke="#14202B" strokeWidth="4" strokeLinejoin="round"/>
-                <path d="M222 222l8 12 8-9 8 11 8-10 8 10 8-11 8 9 8-12Z" fill="#fff"/>
+                <path d="M222 194Q260 236 298 194Q260 214 222 194Z" fill="#14202B" stroke="#14202B" strokeWidth="4" strokeLinejoin="round"/>
+                <path d="M234 201l7 10 7-8 7 9 7-8 7 9 7-8 7 10Z" fill="#fff"/>
                 {/* bow tie */}
-                <path d="M260 290L222 270V310ZM260 290L298 270V310Z" fill="#00788A" stroke="#14202B" strokeWidth="4" strokeLinejoin="round"/>
-                <circle cx="260" cy="290" r="9" fill="#2BE4F5" stroke="#14202B" strokeWidth="4"/>
+                <path d="M260 262L230 246V278ZM260 262L290 246V278Z" fill="#00788A" stroke="#14202B" strokeWidth="4" strokeLinejoin="round"/>
+                <circle cx="260" cy="262" r="7" fill="#2BE4F5" stroke="#14202B" strokeWidth="4"/>
                 {/* violin */}
                 <g transform="translate(20 0) rotate(55 360 270)">
                   <path d="M360 205c22 0 30 14 26 30c-4 12 -12 16 -12 26c0 10 16 16 16 40c0 26 -16 40 -30 40s-30-14-30-40c0-24 16-30 16-40c0-10-8-14-12-26c-4-16 4-30 26-30Z" fill="#E08A43" stroke="#14202B" strokeWidth="4"/>
@@ -109,7 +113,7 @@ function Index() {
                   <path d="M339 210L445 362" stroke="#FFF3D6" strokeWidth="2"/>
                 </g>
                 {/* fin holding the violin */}
-                <path d="M372 332c22 6 40 20 52 40c-28 6-46-4-56-18Z" fill="#7FB3C2" stroke="#14202B" strokeWidth="5" strokeLinejoin="round"/>
+                <path d="M326 296c26 6 48 24 60 48c-32 6-52-8-62-26Z" fill="#7FB3C2" stroke="#14202B" strokeWidth="5" strokeLinejoin="round"/>
               </g>
               {/* floating notes */}
               <g fill="#00788A">
