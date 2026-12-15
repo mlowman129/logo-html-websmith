@@ -77,8 +77,6 @@ function Index() {
                 <path d="M228 104C246 62 276 32 314 14C300 46 298 74 304 110Z" fill="#2BE4F5" stroke="#14202B" strokeWidth="5" strokeLinejoin="round"/>
                 {/* tail */}
                 <path d="M234 384C220 414 196 430 172 440C210 450 244 436 260 414C276 436 310 450 348 440C324 430 300 414 286 384Z" fill="#7FB3C2" stroke="#14202B" strokeWidth="5" strokeLinejoin="round"/>
-                {/* left fin */}
-                <path d="M190 292c-22 8-40 24-50 46c28 4 46-8 54-24Z" fill="#7FB3C2" stroke="#14202B" strokeWidth="5" strokeLinejoin="round"/>
                 {/* body: slim and torpedo-shaped */}
                 <path d="M260 58C302 58 340 122 340 205C340 290 310 358 290 398Q260 408 230 398C210 358 180 290 180 205C180 122 218 58 260 58Z" fill="#7FB3C2" stroke="#14202B" strokeWidth="5" strokeLinejoin="round"/>
                 <path d="M260 192C298 192 316 240 312 290C308 340 284 378 260 392C236 378 212 340 208 290C204 240 222 192 260 192Z" fill="#fff"/>
@@ -100,20 +98,22 @@ function Index() {
                 <path d="M260 262L230 246V278ZM260 262L290 246V278Z" fill="#00788A" stroke="#14202B" strokeWidth="4" strokeLinejoin="round"/>
                 <circle cx="260" cy="262" r="7" fill="#2BE4F5" stroke="#14202B" strokeWidth="4"/>
                 {/* violin */}
-                <g transform="translate(20 0) rotate(55 360 270)">
+                <g transform="translate(8 6) rotate(20 360 270)">
                   <path d="M360 205c22 0 30 14 26 30c-4 12 -12 16 -12 26c0 10 16 16 16 40c0 26 -16 40 -30 40s-30-14-30-40c0-24 16-30 16-40c0-10-8-14-12-26c-4-16 4-30 26-30Z" fill="#E08A43" stroke="#14202B" strokeWidth="4"/>
                   <rect x="355" y="130" width="10" height="80" rx="4" fill="#14202B"/>
                   <circle cx="360" cy="126" r="9" fill="#14202B"/>
                   <path d="M350 270q-6 8 0 16M370 270q6 8 0 16" stroke="#14202B" strokeWidth="3" fill="none"/>
                   <path d="M356 210V325M364 210V325" stroke="#FFF3D6" strokeWidth="1.5"/>
                 </g>
-                {/* bow + arm (animated) */}
-                <g className="bowarm">
-                  <path d="M331 212L439 368" stroke="#14202B" strokeWidth="6" strokeLinecap="round"/>
-                  <path d="M339 210L445 362" stroke="#FFF3D6" strokeWidth="2"/>
-                </g>
                 {/* fin holding the violin */}
-                <path d="M326 296c26 6 48 24 60 48c-32 6-52-8-62-26Z" fill="#7FB3C2" stroke="#14202B" strokeWidth="5" strokeLinejoin="round"/>
+                <path d="M326 300c22 4 42 18 54 38c-30 6-50-6-58-22Z" fill="#7FB3C2" stroke="#14202B" strokeWidth="5" strokeLinejoin="round"/>
+                {/* bow, gripped by the left fin (animated together) */}
+                <g className="bowarm">
+                  <path d="M136 322L456 268" stroke="#14202B" strokeWidth="6" strokeLinecap="round"/>
+                  <path d="M150 326L454 274" stroke="#FFF3D6" strokeWidth="2"/>
+                  <rect x="128" y="314" width="20" height="14" rx="3" fill="#14202B" transform="rotate(-9 138 321)"/>
+                  <path d="M192 282c-20 6-38 20-50 40c-4 8 4 14 12 10c18-8 32-18 40-32Z" fill="#7FB3C2" stroke="#14202B" strokeWidth="5" strokeLinejoin="round"/>
+                </g>
               </g>
               {/* floating notes */}
               <g fill="#00788A">
