@@ -306,6 +306,7 @@ footer{background:var(--glass);border-top:2px solid var(--ink);padding:30px 0;fo
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
 footer .brand{font-size:16px}
 footer .brand img{width:36px;height:36px}
+footer span a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
 @media(max-width:860px){
   .hero .wrap,.money .wrap{grid-template-columns:minmax(0,1fr)}
