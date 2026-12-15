@@ -231,7 +231,7 @@ function Index() {
       <section id="officers" className="staff">
         <div className="wrap">
           <div className="center">
-            <div className="kicker">2026-27 officers</div>
+            <div className="kicker">2026-27 Booster Club Officers</div>
             <h2>Meet the shiver</h2>
             <p className="lead">A group of sharks is called a shiver. We looked it up. Here is ours.</p>
           </div>
