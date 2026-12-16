@@ -32,4 +32,4 @@ use the editor.
 ## Project rules
 
 - The home page is a port of an imported static HTML page: its styles are plain CSS classes at the end of `src/styles.css` (not Tailwind utilities), driven by the palette variables in the `:root` block there. Why: keeps the imported design pixel-faithful and restylable from one place.
-- Fonts load from a `<link>` in `src/routes/__root.tsx` and are named by `--font-sans` / `--font-display` in `src/styles.css`. Why: remote `@import` breaks the build.
+- Fonts are self-hosted from the `@fontsource-variable/*` npm packages, `@import`ed at the top of `src/styles.css` and named by `--font-sans` / `--font-display` there. Why: no render-blocking request to Google Fonts; a remote-URL `@import` would break the build.
