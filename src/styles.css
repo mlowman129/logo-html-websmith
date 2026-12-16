@@ -8,6 +8,10 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+/* Self-hosted fonts (same origin, no render-blocking trip to Google). */
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/playfair-display";
+@import "@fontsource-variable/playfair-display/wght-italic.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -30,8 +34,8 @@
  */
 
 @theme inline {
-  --font-sans: Inter, system-ui, sans-serif;
-  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
+  --font-display: "Playfair Display Variable", "Playfair Display", Georgia, serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -168,7 +172,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.6 var(--font-sans);overflow-x:clip}
-h1,h2,h3{font-family:var(--font-display);line-height:1.08;margin:0;color:var(--ink)}
+h1,h2,h3{font-family:var(--font-display);font-weight:700;line-height:1.08;margin:0;color:var(--ink)}
 h2{font-size:clamp(32px,4.5vw,46px)}
 p{margin:0}
 a{color:var(--teal)}
@@ -182,6 +186,12 @@ img{max-width:100%}
 .btn.main:hover{box-shadow:0 9px 0 var(--teal-dk)}
 .btn.alt{background:oklch(1.0000 0 0);color:var(--teal);border-color:var(--teal)}
 :focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+/* Skip link: hidden until a keyboard user tabs to it */
+.skip{position:absolute;left:12px;top:-60px;z-index:30;background:oklch(1.0000 0 0);color:var(--ink);font-weight:700;padding:10px 16px;border:2px solid var(--ink);border-radius:12px;text-decoration:none}
+.skip:focus{top:12px}
+main:focus{outline:none}
+/* Decorative loops pause while scrolled out of view (set by a small script on the home page) */
+.paused,.paused *{animation-play-state:paused!important}
 
 .staff{background-image:repeating-linear-gradient(180deg,transparent 0 46px,rgba(0,120,138,.09) 46px 48px)}
 /* ===== Top ribbon + header ===== */
@@ -195,7 +205,8 @@ header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;font-weight:600;font-size:15px}
 nav a{color:var(--text);text-decoration:none;padding:8px 0}
 nav a:hover{color:var(--teal)}
-nav .btn{min-height:42px;padding:8px 18px;color:oklch(1.0000 0 0)}
+nav{margin-left:auto}
+header .donate{min-height:42px;padding:8px 18px;color:oklch(1.0000 0 0)}
 
 /* ===== Hero ===== */
 .hero{background:radial-gradient(circle at 78% 40%,oklch(0.9195 0.0609 203.84) 0,transparent 45%),linear-gradient(160deg,oklch(0.8577 0.0811 205.61),oklch(0.7579 0.1053 207.81));position:relative;overflow:hidden}
@@ -229,7 +240,7 @@ nav .btn{min-height:42px;padding:8px 18px;color:oklch(1.0000 0 0)}
 .bub{animation:bubble 6s linear infinite}
 
 /* ===== Pun ticker ===== */
-.ticker{background:var(--teal);color:oklch(1.0000 0 0);overflow:hidden;white-space:nowrap;font-family:var(--font-display);font-style:italic;font-size:22px;padding:14px 0}
+.ticker{background:var(--teal);color:oklch(1.0000 0 0);overflow:hidden;white-space:nowrap;font-family:var(--font-display);font-style:italic;font-weight:700;font-size:22px;padding:14px 0}
 .ticker div{display:inline-block;animation:slide 38s linear infinite}
 .ticker span{margin:0 26px}
 .ticker i{color:var(--cyan);font-style:normal}
@@ -255,7 +266,7 @@ section{padding:84px 0}
 .meet p{color:var(--text)}
 
 .money{background:var(--teal);color:oklch(1.0000 0 0);position:relative}
-.money h2{color:oklch(1.0000 0 0)}.money .kicker{color:var(--cyan)}.money .lead{color:oklch(0.9582 0.0274 205.11)}
+.money h2{color:oklch(1.0000 0 0)}.money .kicker{color:oklch(1.0000 0 0)}.money .lead{color:oklch(0.9582 0.0274 205.11)}
 .money .meter .kicker{color:var(--teal)}
 .money .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
 .uses{display:grid;gap:14px;margin-top:28px}
@@ -275,8 +286,9 @@ section{padding:84px 0}
 .date{flex:none;width:72px;height:80px;border-radius:16px;background:var(--teal);color:oklch(1.0000 0 0);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:13px}
 .date b{font-family:var(--font-display);font-size:30px;line-height:1}
 .ev.tbd .date{background:var(--glass);color:var(--ink)}
-.ev h3{font-family:var(--font-sans);font-size:18px}
+.ev h3{font-family:var(--font-sans);font-weight:400;font-size:18px}
 .ev p{color:var(--text);font-size:15px;margin-top:4px}
+#events .kicker{color:var(--teal-dk)}
 .top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px}
 
 .sponsors{background:oklch(0.9056 0.1132 88.21);overflow:hidden}
@@ -291,7 +303,7 @@ section{padding:84px 0}
 .face{box-shadow:5px 5px 0 var(--ink);width:136px;height:136px;margin:0 auto 14px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;transition:transform .3s}
 .person:hover .face{transform:rotate(-8deg) scale(1.05)}
 .face svg{width:84px}
-.person h3{font-family:var(--font-sans);font-size:19px}
+.person h3{font-family:var(--font-sans);font-weight:400;font-size:19px}
 .role{color:var(--teal);font-weight:800}
 .quip{color:var(--text);font-size:14px;font-style:italic}
 
@@ -313,5 +325,15 @@ footer span a{color:var(--ink);font-weight:600;text-decoration:underline;text-un
   .art{max-width:440px;margin:0 auto}
   section{padding:60px 0}
   .join{padding:34px 24px}
+}
+/* Phones: one compact sticky bar. Brand and Donate on top, the section links in a swipeable row. */
+@media(max-width:700px){
+  header .wrap{padding-block:8px;gap:6px 12px}
+  .brand{flex:1 1 0;font-size:17px;line-height:1.1}
+  .brand img{width:40px;height:40px}
+  header .donate{order:2;min-height:40px;padding:6px 16px;font-size:15px}
+  nav{order:3;width:100%;margin:0 -20px;padding:0 20px;flex-wrap:nowrap;overflow-x:auto;gap:22px;font-size:14px;scrollbar-width:none;mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  nav::-webkit-scrollbar{display:none}
+  nav a{flex:none;white-space:nowrap;padding:6px 0}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

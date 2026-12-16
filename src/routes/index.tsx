@@ -1,6 +1,9 @@
+import { useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 
-import logo from "../assets/logo.png.asset.json";
+// A 104px copy of the logo (2x the largest size shown); the 400px original is 68 KB.
+const logoUrl = `${import.meta.env.BASE_URL}logo-104.png`;
+const siteUrl = "https://mlowman129.github.io/logo-html-websmith/";
 
 const title = "Sharks Orchestra Booster";
 const description =
@@ -17,22 +20,36 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/" },
+      { property: "og:url", content: siteUrl },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: siteUrl }],
   }),
 });
 
+// Pause the looping decorations (shark, ticker, swimmer) while they are off screen.
+function usePauseOffscreen() {
+  useEffect(() => {
+    const els = document.querySelectorAll(".hero, .ticker, .join");
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) e.target.classList.toggle("paused", !e.isIntersecting);
+    });
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+}
+
 function Index() {
+  usePauseOffscreen();
   return (
     <>
+      <a className="skip" href="#top">Skip to content</a>
       {/* ===== Top ribbon: update for the next big event ===== */}
       <div className="ribbon"><b>Winter Concert, Dec 16.</b> Dress in your holiday best. Our musicians are fin-ished practicing (mostly).</div>
 
       <header>
         <div className="wrap">
-          <a className="brand" href="#top"><img src={logo.url} alt="" width={52} height={52} />Sharks Orchestra Booster</a>
+          <a className="brand" href="#top"><img src={logoUrl} alt="" width={52} height={52} />Sharks Orchestra Booster</a>
           <nav aria-label="Main">
             <a href="#help">Get Involved</a>
             <a href="#money">About</a>
@@ -40,12 +57,12 @@ function Index() {
             <a href="#sponsors">Sponsors</a>
             <a href="#officers">Officers</a>
             <a href="#contact">Contact</a>
-            <a className="btn main" href="https://www.zeffy.com/en-US/donation-form/donate-to-make-a-difference-20213">Donate</a>
           </nav>
+          <a className="btn main donate" href="https://www.zeffy.com/en-US/donation-form/donate-to-make-a-difference-20213">Donate</a>
         </div>
       </header>
 
-      <main id="top">
+      <main id="top" tabIndex={-1}>
 
       {/* ===== Hero ===== */}
       <div className="hero">
@@ -268,7 +285,7 @@ function Index() {
 
       <footer>
         <div className="wrap">
-          <a className="brand" href="#top"><img src={logo.url} alt="" width={36} height={36} loading="lazy" />Sharks Orchestra Booster</a>
+          <a className="brand" href="#top"><img src={logoUrl} alt="" width={36} height={36} loading="lazy" />Sharks Orchestra Booster</a>
           <span>
             Supporting the Shadow Creek High School Orchestra, Pearland, TX. <em>Powered by parents and a lot of rosin.</em>
             <br />
